@@ -14,16 +14,312 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      anomalies: {
+        Row: {
+          anomaly_type: string
+          co2_impact_kg: number | null
+          confidence_score: number | null
+          created_at: string
+          description: string | null
+          detected_at: string
+          energy_loss_kwh: number | null
+          financial_impact_eur: number | null
+          id: string
+          resolved_at: string | null
+          severity: string
+          status: string
+          updated_at: string
+          water_loss_m3: number | null
+          zone_id: string | null
+        }
+        Insert: {
+          anomaly_type: string
+          co2_impact_kg?: number | null
+          confidence_score?: number | null
+          created_at?: string
+          description?: string | null
+          detected_at?: string
+          energy_loss_kwh?: number | null
+          financial_impact_eur?: number | null
+          id?: string
+          resolved_at?: string | null
+          severity?: string
+          status?: string
+          updated_at?: string
+          water_loss_m3?: number | null
+          zone_id?: string | null
+        }
+        Update: {
+          anomaly_type?: string
+          co2_impact_kg?: number | null
+          confidence_score?: number | null
+          created_at?: string
+          description?: string | null
+          detected_at?: string
+          energy_loss_kwh?: number | null
+          financial_impact_eur?: number | null
+          id?: string
+          resolved_at?: string | null
+          severity?: string
+          status?: string
+          updated_at?: string
+          water_loss_m3?: number | null
+          zone_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "anomalies_zone_id_fkey"
+            columns: ["zone_id"]
+            isOneToOne: false
+            referencedRelation: "zones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      consumption_data: {
+        Row: {
+          created_at: string
+          energy_baseline_kwh: number | null
+          energy_consumption_kwh: number | null
+          id: string
+          ingestion_job_id: string | null
+          measurement_date: string
+          temperature_c: number | null
+          water_baseline_m3: number | null
+          water_consumption_m3: number | null
+          zone_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          energy_baseline_kwh?: number | null
+          energy_consumption_kwh?: number | null
+          id?: string
+          ingestion_job_id?: string | null
+          measurement_date: string
+          temperature_c?: number | null
+          water_baseline_m3?: number | null
+          water_consumption_m3?: number | null
+          zone_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          energy_baseline_kwh?: number | null
+          energy_consumption_kwh?: number | null
+          id?: string
+          ingestion_job_id?: string | null
+          measurement_date?: string
+          temperature_c?: number | null
+          water_baseline_m3?: number | null
+          water_consumption_m3?: number | null
+          zone_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consumption_data_ingestion_job_id_fkey"
+            columns: ["ingestion_job_id"]
+            isOneToOne: false
+            referencedRelation: "ingestion_jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "consumption_data_zone_id_fkey"
+            columns: ["zone_id"]
+            isOneToOne: false
+            referencedRelation: "zones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ingestion_jobs: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          error_message: string | null
+          file_name: string
+          file_type: string
+          id: string
+          records_failed: number | null
+          records_processed: number | null
+          started_at: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          error_message?: string | null
+          file_name: string
+          file_type: string
+          id?: string
+          records_failed?: number | null
+          records_processed?: number | null
+          started_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          error_message?: string | null
+          file_name?: string
+          file_type?: string
+          id?: string
+          records_failed?: number | null
+          records_processed?: number | null
+          started_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string | null
+          id: string
+          organization: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          organization?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          organization?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      scenarios: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          investment_required_eur: number | null
+          name: string
+          parameters: Json
+          payback_months: number | null
+          projected_co2_reduction_kg: number | null
+          projected_energy_recovery_kwh: number | null
+          projected_financial_recovery_eur: number | null
+          projected_water_recovery_m3: number | null
+          scenario_type: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          investment_required_eur?: number | null
+          name: string
+          parameters?: Json
+          payback_months?: number | null
+          projected_co2_reduction_kg?: number | null
+          projected_energy_recovery_kwh?: number | null
+          projected_financial_recovery_eur?: number | null
+          projected_water_recovery_m3?: number | null
+          scenario_type?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          investment_required_eur?: number | null
+          name?: string
+          parameters?: Json
+          payback_months?: number | null
+          projected_co2_reduction_kg?: number | null
+          projected_energy_recovery_kwh?: number | null
+          projected_financial_recovery_eur?: number | null
+          projected_water_recovery_m3?: number | null
+          scenario_type?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      zones: {
+        Row: {
+          area_sqkm: number | null
+          created_at: string
+          id: string
+          name: string
+          population: number | null
+          updated_at: string
+          zone_type: string
+        }
+        Insert: {
+          area_sqkm?: number | null
+          created_at?: string
+          id?: string
+          name: string
+          population?: number | null
+          updated_at?: string
+          zone_type?: string
+        }
+        Update: {
+          area_sqkm?: number | null
+          created_at?: string
+          id?: string
+          name?: string
+          population?: number | null
+          updated_at?: string
+          zone_type?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_user_role: {
+        Args: { _user_id: string }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "analyst" | "executive"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +446,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "analyst", "executive"],
+    },
   },
 } as const
