@@ -6,6 +6,7 @@ import { DataIngestion } from "@/components/data-ingestion/DataIngestion";
 import { LossDetection } from "@/components/loss-detection/LossDetection";
 import { ValueRecovery } from "@/components/value-recovery/ValueRecovery";
 import { ScenarioSimulation } from "@/components/scenarios/ScenarioSimulation";
+import { Reporting } from "@/components/reporting/Reporting";
 import { useAuth } from "@/hooks/useAuth";
 
 const Index = () => {
@@ -44,6 +45,7 @@ const Index = () => {
         {currentView === "losses" && <LossDetection />}
         {currentView === "recovery" && <ValueRecovery />}
         {currentView === "scenarios" && <ScenarioSimulation />}
+        {currentView === "reporting" && <Reporting />}
       </main>
     </div>
   );
