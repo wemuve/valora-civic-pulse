@@ -76,6 +76,42 @@ export type Database = {
           },
         ]
       }
+      audit_logs: {
+        Row: {
+          action_type: Database["public"]["Enums"]["audit_action_type"]
+          created_at: string
+          entity_id: string | null
+          entity_type: string
+          id: string
+          ip_address: string | null
+          metadata: Json | null
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          action_type: Database["public"]["Enums"]["audit_action_type"]
+          created_at?: string
+          entity_id?: string | null
+          entity_type: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          action_type?: Database["public"]["Enums"]["audit_action_type"]
+          created_at?: string
+          entity_id?: string | null
+          entity_type?: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       city_profiles: {
         Row: {
           city_name: string
@@ -365,9 +401,26 @@ export type Database = {
         }
         Returns: boolean
       }
+      log_audit_event: {
+        Args: {
+          _action_type: Database["public"]["Enums"]["audit_action_type"]
+          _entity_id?: string
+          _entity_type: string
+          _metadata?: Json
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "analyst" | "executive"
+      audit_action_type:
+        | "CREATE"
+        | "UPDATE"
+        | "DELETE"
+        | "LOGIN"
+        | "LOGOUT"
+        | "VIEW"
+        | "EXPORT"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -496,6 +549,15 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "analyst", "executive"],
+      audit_action_type: [
+        "CREATE",
+        "UPDATE",
+        "DELETE",
+        "LOGIN",
+        "LOGOUT",
+        "VIEW",
+        "EXPORT",
+      ],
     },
   },
 } as const
