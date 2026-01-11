@@ -24,6 +24,7 @@ const navItems = [
   { id: "recovery", label: "Value Recovery" },
   { id: "scenarios", label: "Scenarios" },
   { id: "reporting", label: "Reporting" },
+  { id: "audit", label: "Audit Trail" },
   { id: "settings", label: "Settings" },
 ];
 
