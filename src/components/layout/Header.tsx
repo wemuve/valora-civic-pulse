@@ -24,6 +24,7 @@ const navItems = [
   { id: "recovery", label: "Value Recovery" },
   { id: "scenarios", label: "Scenarios" },
   { id: "reporting", label: "Reporting" },
+  { id: "settings", label: "Settings" },
 ];
 
 export function Header({ currentView, onViewChange }: HeaderProps) {
