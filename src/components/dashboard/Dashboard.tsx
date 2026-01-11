@@ -4,6 +4,8 @@ import { LossCard } from "./LossCard";
 import { PriorityActionsList } from "./PriorityActionsList";
 import { RecoveryProjection } from "./RecoveryProjection";
 import { SystemStatus } from "./SystemStatus";
+import { SustainabilityProgress } from "./SustainabilityProgress";
+import { CityProfileBanner } from "./CityProfileBanner";
 
 const losses = [
   {
@@ -51,12 +53,15 @@ const losses = [
 export function Dashboard() {
   return (
     <div className="container py-8 space-y-8">
-      {/* Page Header */}
-      <div className="space-y-1">
-        <h1 className="text-3xl font-semibold tracking-tight">Decision Dashboard</h1>
-        <p className="text-muted-foreground">
-          System-wide value recovery intelligence · Last updated: 2 hours ago
-        </p>
+      {/* Page Header with City Profile */}
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-semibold tracking-tight">Decision Dashboard</h1>
+          <p className="text-muted-foreground">
+            System-wide value recovery intelligence · Last updated: 2 hours ago
+          </p>
+        </div>
+        <CityProfileBanner />
       </div>
 
       {/* Key Metrics */}
@@ -136,8 +141,11 @@ export function Dashboard() {
         </div>
       </div>
 
-      {/* Priority Actions */}
-      <PriorityActionsList />
+      {/* Sustainability Progress Section */}
+      <div className="grid lg:grid-cols-2 gap-6">
+        <SustainabilityProgress />
+        <PriorityActionsList />
+      </div>
 
       {/* Footer Note */}
       <footer className="pt-8 border-t border-border">
