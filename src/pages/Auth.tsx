@@ -130,13 +130,17 @@ export default function Auth() {
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-md space-y-8"
         >
-          <div className="lg:hidden mb-8">
-            <img src={valoraLogo} alt="VALORA" className="h-10 w-auto" />
+          <div className="lg:hidden mb-8 text-center">
+            <img src={valoraLogo} alt="VALORA" className="h-16 w-auto mx-auto mb-2" />
+            <h1 className="text-4xl font-serif font-bold tracking-tight text-primary">VALORA</h1>
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-2xl font-serif text-foreground">
-              {isSignUp ? "Create your account" : "Welcome back"}
+            <p className="text-sm font-medium text-accent uppercase tracking-widest lg:hidden">
+              {isSignUp ? "Create Account" : "Sign In"}
+            </p>
+            <h2 className="text-3xl font-serif text-foreground">
+              {isSignUp ? "Get Started" : "Welcome back"}
             </h2>
             <p className="text-muted-foreground">
               {isSignUp 

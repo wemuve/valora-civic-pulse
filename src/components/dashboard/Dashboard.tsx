@@ -6,6 +6,7 @@ import { RecoveryProjection } from "./RecoveryProjection";
 import { SystemStatus } from "./SystemStatus";
 import { SustainabilityProgress } from "./SustainabilityProgress";
 import { CityProfileBanner } from "./CityProfileBanner";
+import { PerformanceAlerts } from "./PerformanceAlerts";
 
 const losses = [
   {
@@ -111,6 +112,9 @@ export function Dashboard() {
           />
         </div>
       </section>
+
+      {/* Performance Alerts */}
+      <PerformanceAlerts />
 
       {/* System Status */}
       <SystemStatus />

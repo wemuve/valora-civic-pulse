@@ -3,14 +3,9 @@ import { Target, Leaf, Droplets, Zap, TrendingUp, MapPin, Users } from "lucide-r
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useCityProfile } from "@/hooks/useCityProfile";
+import { usePerformanceAlerts } from "@/hooks/usePerformanceAlerts";
 import {
   ResponsiveContainer,
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-  Radar,
-  Legend,
   BarChart,
   Bar,
   XAxis,
@@ -58,61 +53,33 @@ function ProgressItem({ label, current, target, icon: Icon, color }: ProgressIte
 }
 
 export function SustainabilityProgress() {
-  const { profile, isLoading } = useCityProfile();
+  const { profile, isLoading: profileLoading } = useCityProfile();
+  const { metrics, isLoading: metricsLoading } = usePerformanceAlerts();
 
-  // Simulated current performance data (in production, this would come from actual metrics)
-  const currentPerformance = {
-    co2_reduction: 42,
-    water_loss_reduction: 18,
-    energy_efficiency: 28,
-    renewable_energy: 65,
-  };
-
-  const radarData = [
-    {
-      metric: "CO₂ Reduction",
-      current: currentPerformance.co2_reduction,
-      target: profile.co2_reduction_target_pct,
-    },
-    {
-      metric: "Water Loss",
-      current: currentPerformance.water_loss_reduction,
-      target: profile.water_loss_reduction_target_pct,
-    },
-    {
-      metric: "Energy Efficiency",
-      current: currentPerformance.energy_efficiency,
-      target: profile.energy_efficiency_target_pct,
-    },
-    {
-      metric: "Renewables",
-      current: currentPerformance.renewable_energy,
-      target: profile.renewable_energy_target_pct,
-    },
-  ];
+  const isLoading = profileLoading || metricsLoading;
 
   const barData = [
     {
       name: "CO₂",
-      current: currentPerformance.co2_reduction,
+      current: metrics.co2_reduction,
       target: profile.co2_reduction_target_pct,
       fill: "hsl(var(--accent))",
     },
     {
       name: "Water",
-      current: currentPerformance.water_loss_reduction,
+      current: metrics.water_loss_reduction,
       target: profile.water_loss_reduction_target_pct,
       fill: "hsl(210, 100%, 50%)",
     },
     {
       name: "Energy",
-      current: currentPerformance.energy_efficiency,
+      current: metrics.energy_efficiency,
       target: profile.energy_efficiency_target_pct,
       fill: "hsl(45, 100%, 50%)",
     },
     {
       name: "Renewable",
-      current: currentPerformance.renewable_energy,
+      current: metrics.renewable_energy,
       target: profile.renewable_energy_target_pct,
       fill: "hsl(142, 76%, 36%)",
     },
@@ -191,28 +158,28 @@ export function SustainabilityProgress() {
           <div className="grid gap-4 pt-4 border-t">
             <ProgressItem
               label="CO₂ Emission Reduction"
-              current={currentPerformance.co2_reduction}
+              current={metrics.co2_reduction}
               target={profile.co2_reduction_target_pct}
               icon={Leaf}
               color="text-accent"
             />
             <ProgressItem
               label="Water Loss Reduction"
-              current={currentPerformance.water_loss_reduction}
+              current={metrics.water_loss_reduction}
               target={profile.water_loss_reduction_target_pct}
               icon={Droplets}
               color="text-blue-500"
             />
             <ProgressItem
               label="Energy Efficiency"
-              current={currentPerformance.energy_efficiency}
+              current={metrics.energy_efficiency}
               target={profile.energy_efficiency_target_pct}
               icon={Zap}
               color="text-yellow-500"
             />
             <ProgressItem
               label="Renewable Energy"
-              current={currentPerformance.renewable_energy}
+              current={metrics.renewable_energy}
               target={profile.renewable_energy_target_pct}
               icon={TrendingUp}
               color="text-green-500"
