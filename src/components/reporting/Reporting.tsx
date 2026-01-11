@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { 
   FileText, 
@@ -8,7 +8,9 @@ import {
   AlertTriangle, 
   BarChart3,
   Sparkles,
-  RefreshCw
+  RefreshCw,
+  Leaf,
+  Calendar
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -19,6 +21,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
+import { ESGTemplates, esgTemplates } from "./ESGTemplates";
+import { ScheduleManager } from "./ScheduleManager";
+import { ReportCharts, captureChartAsImage, chartConfigs } from "./ReportCharts";
+import html2canvas from "html2canvas";
 
 interface ReportData {
   waterLoss: number;
@@ -35,10 +41,14 @@ interface ReportData {
 
 export function Reporting() {
   const [activeReport, setActiveReport] = useState("executive");
+  const [activeTab, setActiveTab] = useState("generate");
   const [isGenerating, setIsGenerating] = useState(false);
   const [isLoadingAI, setIsLoadingAI] = useState(false);
   const [aiSummary, setAiSummary] = useState<string | null>(null);
   const [reportData, setReportData] = useState<ReportData | null>(null);
+  const [selectedESGTemplate, setSelectedESGTemplate] = useState<string | null>(null);
+  const [includeCharts, setIncludeCharts] = useState(true);
+  const chartsRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -366,6 +376,12 @@ export function Reporting() {
       label: "Scenario Comparison",
       icon: BarChart3,
       description: "Compare intervention outcomes and ROI projections",
+    },
+    {
+      id: "esg",
+      label: "ESG Compliance",
+      icon: Leaf,
+      description: "EU regulatory sustainability disclosures",
     },
   ];
 
