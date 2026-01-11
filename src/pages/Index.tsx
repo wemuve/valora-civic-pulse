@@ -8,6 +8,7 @@ import { LossDetection } from "@/components/loss-detection/LossDetection";
 import { ValueRecovery } from "@/components/value-recovery/ValueRecovery";
 import { ScenarioSimulation } from "@/components/scenarios/ScenarioSimulation";
 import { Reporting } from "@/components/reporting/Reporting";
+import { CityProfileSettings } from "@/components/settings/CityProfileSettings";
 import { useAuth } from "@/hooks/useAuth";
 import { useDemoDataInit } from "@/hooks/useDemoDataInit";
 import { Progress } from "@/components/ui/progress";
@@ -86,6 +87,7 @@ const Index = () => {
         {currentView === "recovery" && <ValueRecovery />}
         {currentView === "scenarios" && <ScenarioSimulation />}
         {currentView === "reporting" && <Reporting />}
+        {currentView === "settings" && <CityProfileSettings />}
       </main>
     </div>
   );

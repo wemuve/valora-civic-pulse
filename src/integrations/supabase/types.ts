@@ -76,6 +76,54 @@ export type Database = {
           },
         ]
       }
+      city_profiles: {
+        Row: {
+          city_name: string
+          climate_zone: string
+          co2_reduction_target_pct: number
+          country: string
+          created_at: string
+          energy_efficiency_target_pct: number
+          id: string
+          population: number
+          renewable_energy_target_pct: number
+          target_year: number
+          updated_at: string
+          user_id: string
+          water_loss_reduction_target_pct: number
+        }
+        Insert: {
+          city_name?: string
+          climate_zone?: string
+          co2_reduction_target_pct?: number
+          country?: string
+          created_at?: string
+          energy_efficiency_target_pct?: number
+          id?: string
+          population?: number
+          renewable_energy_target_pct?: number
+          target_year?: number
+          updated_at?: string
+          user_id: string
+          water_loss_reduction_target_pct?: number
+        }
+        Update: {
+          city_name?: string
+          climate_zone?: string
+          co2_reduction_target_pct?: number
+          country?: string
+          created_at?: string
+          energy_efficiency_target_pct?: number
+          id?: string
+          population?: number
+          renewable_energy_target_pct?: number
+          target_year?: number
+          updated_at?: string
+          user_id?: string
+          water_loss_reduction_target_pct?: number
+        }
+        Relationships: []
+      }
       consumption_data: {
         Row: {
           created_at: string
