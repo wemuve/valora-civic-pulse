@@ -1,6 +1,9 @@
-import { useState, useEffect, createContext, useContext, ReactNode } from "react";
+import { useState, useEffect, createContext, useContext, ReactNode, useCallback } from "react";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import type { Database, Json } from "@/integrations/supabase/types";
+
+type AuditActionType = Database["public"]["Enums"]["audit_action_type"];
 
 type AppRole = "admin" | "analyst" | "executive";
 
@@ -53,6 +56,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
+  const logAuditEvent = useCallback(async (
+    actionType: AuditActionType,
+    entityType: string,
+    entityId: string | null = null,
+    metadata: Json = {}
+  ) => {
+    try {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const userId = sessionData?.session?.user?.id;
+      
+      if (!userId) return;
+      
+      await supabase.from("audit_logs").insert([{
+        user_id: userId,
+        action_type: actionType,
+        entity_type: entityType,
+        entity_id: entityId,
+        metadata,
+      }]);
+    } catch (err) {
+      console.error("Failed to log audit event:", err);
+    }
+  }, []);
+
   const fetchUserRole = async (userId: string) => {
     try {
       const { data, error } = await supabase
@@ -75,10 +102,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
+    
+    if (!error && data.user) {
+      // Log successful login
+      await logAuditEvent("LOGIN", "session", data.session?.access_token?.slice(-8) || null, {
+        login_method: "password",
+        timestamp: new Date().toISOString(),
+      });
+    }
+    
     return { error: error as Error | null };
   };
 
@@ -99,6 +135,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signOut = async () => {
+    // Log logout before signing out (while we still have auth context)
+    await logAuditEvent("LOGOUT", "session", null, {
+      timestamp: new Date().toISOString(),
+    });
+    
     await supabase.auth.signOut();
     setUser(null);
     setSession(null);
