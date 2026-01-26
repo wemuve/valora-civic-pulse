@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Dashboard } from "@/components/dashboard/Dashboard";
+import { InitiativesOverview } from "@/components/initiatives/InitiativesOverview";
 import { DataIngestion } from "@/components/data-ingestion/DataIngestion";
 import { LossDetection } from "@/components/loss-detection/LossDetection";
 import { ValueRecovery } from "@/components/value-recovery/ValueRecovery";
@@ -83,6 +84,7 @@ const Index = () => {
       
       <main>
         {currentView === "dashboard" && <Dashboard />}
+        {currentView === "initiatives" && <InitiativesOverview />}
         {currentView === "ingestion" && <DataIngestion />}
         {currentView === "losses" && <LossDetection />}
         {currentView === "recovery" && <ValueRecovery />}

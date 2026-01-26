@@ -214,6 +214,33 @@ export type Database = {
           },
         ]
       }
+      departments: {
+        Row: {
+          created_at: string
+          head_user_id: string | null
+          id: string
+          name: string
+          short_name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          head_user_id?: string | null
+          id?: string
+          name: string
+          short_name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          head_user_id?: string | null
+          id?: string
+          name?: string
+          short_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ingestion_jobs: {
         Row: {
           completed_at: string | null
@@ -256,6 +283,161 @@ export type Database = {
         }
         Relationships: []
       }
+      initiative_members: {
+        Row: {
+          created_at: string
+          department_id: string | null
+          id: string
+          initiative_id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          department_id?: string | null
+          id?: string
+          initiative_id: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          department_id?: string | null
+          id?: string
+          initiative_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "initiative_members_department_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "initiative_members_initiative_fkey"
+            columns: ["initiative_id"]
+            isOneToOne: false
+            referencedRelation: "initiatives"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      initiative_updates: {
+        Row: {
+          author_user_id: string
+          content: string | null
+          created_at: string
+          department_id: string | null
+          id: string
+          initiative_id: string
+          status_change: string | null
+          title: string
+          update_type: string
+        }
+        Insert: {
+          author_user_id: string
+          content?: string | null
+          created_at?: string
+          department_id?: string | null
+          id?: string
+          initiative_id: string
+          status_change?: string | null
+          title: string
+          update_type?: string
+        }
+        Update: {
+          author_user_id?: string
+          content?: string | null
+          created_at?: string
+          department_id?: string | null
+          id?: string
+          initiative_id?: string
+          status_change?: string | null
+          title?: string
+          update_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "initiative_updates_department_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "initiative_updates_initiative_fkey"
+            columns: ["initiative_id"]
+            isOneToOne: false
+            referencedRelation: "initiatives"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      initiatives: {
+        Row: {
+          actual_end_date: string | null
+          budget_eur: number | null
+          budget_spent_eur: number | null
+          created_at: string
+          description: string | null
+          id: string
+          last_update_at: string | null
+          lead_department_id: string | null
+          owner_user_id: string
+          priority: string
+          start_date: string | null
+          status: string
+          target_end_date: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          actual_end_date?: string | null
+          budget_eur?: number | null
+          budget_spent_eur?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          last_update_at?: string | null
+          lead_department_id?: string | null
+          owner_user_id: string
+          priority?: string
+          start_date?: string | null
+          status?: string
+          target_end_date?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          actual_end_date?: string | null
+          budget_eur?: number | null
+          budget_spent_eur?: number | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          last_update_at?: string | null
+          lead_department_id?: string | null
+          owner_user_id?: string
+          priority?: string
+          start_date?: string | null
+          status?: string
+          target_end_date?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "initiatives_lead_department_fkey"
+            columns: ["lead_department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -282,6 +464,62 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      risk_signals: {
+        Row: {
+          created_at: string
+          description: string
+          detection_method: string
+          evidence: string | null
+          id: string
+          initiative_id: string
+          is_resolved: boolean
+          resolved_at: string | null
+          resolved_by_user_id: string | null
+          severity: string
+          signal_type: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          detection_method?: string
+          evidence?: string | null
+          id?: string
+          initiative_id: string
+          is_resolved?: boolean
+          resolved_at?: string | null
+          resolved_by_user_id?: string | null
+          severity?: string
+          signal_type: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          detection_method?: string
+          evidence?: string | null
+          id?: string
+          initiative_id?: string
+          is_resolved?: boolean
+          resolved_at?: string | null
+          resolved_by_user_id?: string | null
+          severity?: string
+          signal_type?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "risk_signals_initiative_fkey"
+            columns: ["initiative_id"]
+            isOneToOne: false
+            referencedRelation: "initiatives"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       scenarios: {
         Row: {
