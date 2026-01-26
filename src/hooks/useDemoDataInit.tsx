@@ -178,7 +178,135 @@ export function useDemoDataInit() {
 
       await supabase.from("anomalies").insert(anomalies);
 
-      setStatus(prev => ({ ...prev, progress: 90, message: "Finalizing..." }));
+      setStatus(prev => ({ ...prev, progress: 80, message: "Creating departments and initiatives..." }));
+
+      // Create demo departments
+      const departmentsData = [
+        { name: "Technical Services", short_name: "TECH" },
+        { name: "Environmental Planning", short_name: "ENV" },
+        { name: "Finance & Budget", short_name: "FIN" },
+        { name: "Urban Development", short_name: "URB" },
+        { name: "Public Works", short_name: "PWK" },
+      ];
+
+      const { data: departments } = await supabase
+        .from("departments")
+        .insert(departmentsData)
+        .select();
+
+      // Create demo initiatives
+      if (departments && departments.length > 0) {
+        const initiativesData = [
+          {
+            title: "Smart Grid Modernization Program",
+            description: "City-wide upgrade of electrical infrastructure to enable smart metering, demand response, and renewable integration.",
+            owner_user_id: user.id,
+            lead_department_id: departments[0].id,
+            status: "active",
+            priority: "critical",
+            budget_eur: 4500000,
+            budget_spent_eur: 1850000,
+            start_date: "2025-03-01",
+            target_end_date: "2027-06-30",
+          },
+          {
+            title: "Water Loss Reduction Initiative",
+            description: "Comprehensive program to reduce non-revenue water through leak detection, pipe replacement, and pressure management.",
+            owner_user_id: user.id,
+            lead_department_id: departments[1].id,
+            status: "active",
+            priority: "high",
+            budget_eur: 2800000,
+            budget_spent_eur: 920000,
+            start_date: "2025-01-15",
+            target_end_date: "2026-12-31",
+          },
+          {
+            title: "Carbon Neutrality Roadmap 2030",
+            description: "Strategic planning initiative to achieve municipal carbon neutrality by 2030 through energy efficiency and renewable transition.",
+            owner_user_id: user.id,
+            lead_department_id: departments[1].id,
+            status: "planning",
+            priority: "high",
+            budget_eur: 850000,
+            budget_spent_eur: 125000,
+            start_date: "2025-06-01",
+            target_end_date: "2030-12-31",
+          },
+          {
+            title: "District Heating Expansion",
+            description: "Extension of district heating network to cover 3 additional residential zones, reducing individual heating systems.",
+            owner_user_id: user.id,
+            lead_department_id: departments[4].id,
+            status: "active",
+            priority: "medium",
+            budget_eur: 6200000,
+            budget_spent_eur: 3100000,
+            start_date: "2024-09-01",
+            target_end_date: "2026-08-31",
+          },
+        ];
+
+        const { data: initiatives } = await supabase
+          .from("initiatives")
+          .insert(initiativesData)
+          .select();
+
+        // Create demo risk signals for initiatives
+        if (initiatives && initiatives.length > 0) {
+          const riskSignalsData = [
+            {
+              initiative_id: initiatives[0].id,
+              signal_type: "budget_pressure",
+              severity: "high",
+              title: "Budget utilization exceeding forecast",
+              description: "Current spending trajectory suggests 15% budget overrun by Q3 2026. Main driver is supply chain cost increases.",
+              evidence: "Monthly burn rate 12% above planned; vendor quotes increased 18% YoY",
+              detection_method: "automatic",
+            },
+            {
+              initiative_id: initiatives[0].id,
+              signal_type: "timeline_erosion",
+              severity: "medium",
+              title: "Milestone delay in Phase 2 deployment",
+              description: "Phase 2 smart meter rollout delayed by 6 weeks due to permitting issues in District North.",
+              evidence: "Original completion: March 2026, current estimate: May 2026",
+              detection_method: "automatic",
+            },
+            {
+              initiative_id: initiatives[1].id,
+              signal_type: "update_silence",
+              severity: "medium",
+              title: "No status update in 18 days",
+              description: "The Water Loss Reduction Initiative has not received a status update from the project team, potentially indicating blocked progress or communication gaps.",
+              evidence: "Last update: 18 days ago; typical update frequency: weekly",
+              detection_method: "automatic",
+            },
+            {
+              initiative_id: initiatives[2].id,
+              signal_type: "scope_drift",
+              severity: "low",
+              title: "Scope expansion requested",
+              description: "Stakeholder request to include transportation emissions in roadmap scope. May require additional resources and timeline adjustment.",
+              evidence: "Steering committee minutes from Jan 15 meeting",
+              detection_method: "manual",
+            },
+            {
+              initiative_id: initiatives[3].id,
+              signal_type: "dependency_risk",
+              severity: "high",
+              title: "Critical vendor delivery uncertainty",
+              description: "Primary heat exchanger supplier facing production delays. Affects 40% of planned installations for 2026.",
+              evidence: "Vendor communication dated Jan 20, 2026",
+              detection_method: "manual",
+            },
+          ];
+
+          await supabase.from("risk_signals").insert(riskSignalsData);
+        }
+      }
+
+      setStatus(prev => ({ ...prev, progress: 95, message: "Finalizing..." }));
 
       // Update job status
       await supabase
@@ -195,7 +323,7 @@ export function useDemoDataInit() {
 
       toast({
         title: "Welcome to VALORA",
-        description: `Demo data loaded: ${zones?.length} zones, ${consumptionRecords.length} consumption records, ${anomalies.length} anomalies`,
+        description: `Demo environment loaded with zones, initiatives, and risk signals`,
       });
 
     } catch (error: any) {

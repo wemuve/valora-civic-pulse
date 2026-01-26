@@ -19,6 +19,7 @@ interface HeaderProps {
 
 const navItems = [
   { id: "dashboard", label: "Dashboard" },
+  { id: "initiatives", label: "Initiatives" },
   { id: "ingestion", label: "Data Ingestion" },
   { id: "losses", label: "Loss Detection" },
   { id: "recovery", label: "Value Recovery" },
