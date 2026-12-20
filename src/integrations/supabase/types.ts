@@ -32,6 +32,7 @@ export type Database = {
           water_loss_m3: number | null
           zone_id: string | null
         }
+        ComputedFields: never
         Insert: {
           anomaly_type: string
           co2_impact_kg?: number | null
@@ -88,6 +89,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_type: Database["public"]["Enums"]["audit_action_type"]
           created_at?: string
@@ -128,6 +130,7 @@ export type Database = {
           user_id: string
           water_loss_reduction_target_pct: number
         }
+        ComputedFields: never
         Insert: {
           city_name?: string
           climate_zone?: string
@@ -173,6 +176,7 @@ export type Database = {
           water_consumption_m3: number | null
           zone_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           energy_baseline_kwh?: number | null
@@ -223,6 +227,7 @@ export type Database = {
           short_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           head_user_id?: string | null
@@ -255,6 +260,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -292,6 +298,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department_id?: string | null
@@ -337,6 +344,7 @@ export type Database = {
           title: string
           update_type: string
         }
+        ComputedFields: never
         Insert: {
           author_user_id: string
           content?: string | null
@@ -394,6 +402,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           actual_end_date?: string | null
           budget_eur?: number | null
@@ -447,6 +456,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -481,6 +491,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -528,7 +539,7 @@ export type Database = {
           id: string
           investment_required_eur: number | null
           name: string
-          parameters: Json
+          parameters: NonNullable<Json>
           payback_months: number | null
           projected_co2_reduction_kg: number | null
           projected_energy_recovery_kwh: number | null
@@ -538,13 +549,14 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
           id?: string
           investment_required_eur?: number | null
           name: string
-          parameters?: Json
+          parameters?: NonNullable<Json>
           payback_months?: number | null
           projected_co2_reduction_kg?: number | null
           projected_energy_recovery_kwh?: number | null
@@ -560,7 +572,7 @@ export type Database = {
           id?: string
           investment_required_eur?: number | null
           name?: string
-          parameters?: Json
+          parameters?: NonNullable<Json>
           payback_months?: number | null
           projected_co2_reduction_kg?: number | null
           projected_energy_recovery_kwh?: number | null
@@ -579,6 +591,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -603,6 +616,7 @@ export type Database = {
           updated_at: string
           zone_type: string
         }
+        ComputedFields: never
         Insert: {
           area_sqkm?: number | null
           created_at?: string
@@ -674,12 +688,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -703,11 +717,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -728,11 +742,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -753,11 +767,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -770,11 +784,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
